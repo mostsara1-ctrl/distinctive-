@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Méthode Distinctive Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Lateef&family=Cairo&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+<div class="app-wrapper">
+    <header class="no-print">
+        <div class="header-top">
+            <h1 class="logo-text">Méthode Distinctive</h1>
+            <button id="themeToggle" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+        </div>
+        <div class="badge">النسخة الاحترافية الشاملة</div>
+    </header>
+
+    <main class="container no-print">
+        <section class="ocr-section">
+            <h3>🖼️ استخراج النص من صورة</h3>
+            <div class="upload-row">
+                <input type="file" id="imageInput" accept="image/*">
+                <button class="btn-ocr" onclick="processImage()">تحليل الصورة 🔍</button>
+            </div>
+            <div id="ocrStatus" class="status-box" style="display:none">
+                جاري المعالجة: <span id="progress">0%</span>
+            </div>
+        </section>
+
+        <textarea id="inputText" placeholder="اكتب النص هنا أو ارفع صورة..."></textarea>
+        
+        <div class="stats">حروف: <span id="charCount">0</span> | كلمات: <span id="wordCount">0</span></div>
+
+        <section class="settings-panel">
+            <div class="settings-row">
+                <div class="item">
+                    <label>نوع الخط</label>
+                    <select id="fontFamily" onchange="updateStyles()">
+                        <option value="'Amiri', serif">خط الأميري</option>
+                        <option value="'Lateef', cursive">خط لطيف</option>
+                        <option value="'Cairo', sans-serif">خط كايرو</option>
+                    </select>
+                </div>
+                <div class="item">
+                    <label>حجم الخط</label>
+                    <input type="range" id="fontSizeRange" min="20" max="80" value="40" oninput="updateStyles()">
+                </div>
+                <div class="item">
+                    <label>نمط التلوين</label>
+                    <select id="coloringMode" onchange="colorizeText()">
+                        <option value="both">الحرف والحركة معاً</option>
+                        <option value="charOnly">الحرف فقط</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="colors-grid">
+                <div class="c-box"><label>الفتحة</label><input type="color" id="fatha" value="#e74c3c"></div>
+                <div class="c-box"><label>الضمة</label><input type="color" id="damma" value="#3498db"></div>
+                <div class="c-box"><label>الكسرة</label><input type="color" id="kasra" value="#f1c40f"></div>
+                <div class="c-box"><label>تنوين فتح</label><input type="color" id="tanwinF" value="#e67e22"></div>
+                <div class="c-box"><label>تنوين ضم</label><input type="color" id="tanwinD" value="#2ecc71"></div>
+                <div class="c-box"><label>تنوين كسر</label><input type="color" id="tanwinK" value="#1abc9c"></div>
+                <div class="c-box"><label>المدود</label><input type="color" id="mad" value="#9b59b6"></div>
+                <div class="c-box"><label>النص</label><input type="color" id="charColor" value="#000000"></div>
+            </div>
+        </section>
+
+        <div class="main-btns">
+            <button class="btn-main" onclick="colorizeText()">تلوين ✨</button>
+            <button class="btn-word" onclick="copyToWord()">نسخ للوورد 📋</button>
+            <button class="btn-print" onclick="window.print()">طباعة A4 🖨️</button>
+            <button class="btn-save" onclick="saveText()">حفظ 💾</button>
+        </div>
+
+        <div id="result" class="output-area"></div>
+
+        <section class="archive">
+            <h3>📚 الأرشيف المحفوظ</h3>
+            <div id="savedList"></div>
+        </section>
+    </main>
+
+    <div id="printArea" class="print-only"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
